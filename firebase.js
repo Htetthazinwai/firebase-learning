@@ -1,5 +1,5 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,collection,addDoc,getDocs} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyA3U7EdGXsvuk9Ld9yDLBCQkyZk9pygnKw",
@@ -18,6 +18,7 @@ const db = getFirestore(app);
 const saveBtn = document.getElementById("save-btn");
 const nameInput = document.getElementById("name");
 const ageInput = document.getElementById("age");
+const studentUl = document.getElementById("student-list");
 
 saveBtn.addEventListener("click", () => {
     const userData = {
@@ -34,3 +35,15 @@ saveBtn.addEventListener("click", () => {
     ageInput.value = "";
     
 });
+
+async function getUsers() {
+    const docs = await getDocs(collection(db, "users"));
+    docs.forEach((doc) => {
+        const user = doc.data();
+        studentUl.innerHTML += `<li>${user.name} - ${user.age}</li>`;
+        
+    });
+}
+getUsers();
+
+
