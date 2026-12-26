@@ -2,27 +2,88 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #eeeeee;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
 </head>
-<body></body>
 
-    <script type="module">
-    import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import {getFiresotre} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-    const firebaseConfig = {
-  apiKey: "AIzaSyDzohwAtxz4H9robVpH0k0NHJqORRhBUQQ",
-  authDomain: "fir-f0393.firebaseapp.com",
-  projectId: "fir-f0393",
-  storageBucket: "fir-f0393.firebasestorage.app",
-  messagingSenderId: "147456548526",
-  appId: "1:147456548526:web:3b3f3a66e4309d8880d73f",
-  measurementId: "G-9Y6WNQN7E0"
-};
+<body>
+    <form id="student-form">
+        <div class="container">
+            <h2>Student List</h2>
 
+            <input id="name" type="text" placeholder="Enter student name">
 
-const app=intializeApp(firebaseConfig);
-const db=getFirestore(app);
-</script>
+            <input id="age" type="number" min="1" placeholder="Enter student age">
 
+            <button type="button" id="save-btn">Add Student</button>
+
+            <ul id="student-list">
+                <li>John</li>
+                <li>David</li>
+                <li>Laura</li>
+            </ul>
+        </div>
+    </form>
+    
+    <script type="module" src="./firebase.js"></script>
+
+</body>
 </html>
